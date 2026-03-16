@@ -20,30 +20,30 @@
 cd /Users/guide/Desktop/interview-guide
 
 # 运行所有测试
-./gradlew test
+./mvnw -pl app test
 
 # 只运行 DocumentParseService 相关测试
-./gradlew test --tests "*DocumentParseService*"
+./mvnw -pl app -Dtest=DocumentParseService* test
 ```
 
 ### 运行特定测试类
 
 ```bash
 # 运行单元测试
-./gradlew test --tests "interview.guide.infrastructure.file.DocumentParseServiceTest"
+./mvnw -pl app -Dtest=DocumentParseServiceTest test
 
 # 运行集成测试
-./gradlew test --tests "interview.guide.infrastructure.file.DocumentParseIntegrationTest"
+./mvnw -pl app -Dtest=DocumentParseIntegrationTest test
 ```
 
 ### 运行特定测试方法
 
 ```bash
 # 运行单个测试方法
-./gradlew test --tests "DocumentParseServiceTest.testParseTxtFile"
+./mvnw -pl app -Dtest=DocumentParseServiceTest#testParseTxtFile test
 
 # 使用通配符
-./gradlew test --tests "DocumentParseServiceTest.testParse*"
+./mvnw -pl app -Dtest=DocumentParseServiceTest#testParse* test
 ```
 
 ## 📊 测试覆盖
@@ -118,7 +118,7 @@ app/src/test/resources/test-files/
 测试运行后，可以在以下位置查看详细报告：
 
 ```
-app/build/reports/tests/test/index.html
+app/target/surefire-reports/
 ```
 
 在浏览器中打开即可查看：
@@ -127,15 +127,9 @@ app/build/reports/tests/test/index.html
 - 失败详情
 - 代码覆盖率（如果启用）
 
-### 生成测试覆盖率报告
+### 测试覆盖率报告
 
-```bash
-# 运行测试并生成覆盖率报告
-./gradlew test jacocoTestReport
-
-# 查看报告
-open app/build/reports/jacoco/test/html/index.html
-```
+当前 Maven 配置未集成 JaCoCo。若需要覆盖率统计，请后续单独添加 Maven 覆盖率插件。
 
 ## 🔍 测试要点
 

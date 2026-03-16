@@ -64,7 +64,7 @@ InterviewGuide 是一个集成了简历分析、模拟面试和知识库管理�
 | Apache Tika           | 2.9.2 | 文档解析                  |
 | iText 8               | 8.0.5 | PDF 导出                  |
 | MapStruct             | 1.6.3 | 对象映射                  |
-| Gradle                | 8.14  | 构建工具                  |
+| Maven                 | 3.9.13 | 构建工具                 |
 
 技术选型常见问题解答：
 
@@ -72,7 +72,7 @@ InterviewGuide 是一个集成了简历分析、模拟面试和知识库管理�
 2. 为什么引入 Redis？
    - Redis 替代 `ConcurrentHashMap` 实现面试会话的缓存。
    - 基于 Redis Stream 实现简历分析、知识库向量化等场景的异步（还能解耦，分析和向量化可以使用其他编程语言来做）。不使用 [Kafka](https://javaguide.cn/high-performance/message-queue/kafka-questions-01.html) 这类成熟的消息队列，也是不想引入太多组件。
-3. 构建工具为什么选择 Gradle？个人更喜欢用 Gradle，也写过相关的文章：[Gradle核心概念总结](https://javaguide.cn/tools/gradle/gradle-core-concepts.html)。
+3. 构建工具为什么选择 Maven？为了降低团队协作和 CI 环境的上手成本，当前版本统一使用 Maven Wrapper 作为构建入口。
 
 ### 前端技术
 
@@ -291,7 +291,7 @@ app:
 **后端：**
 
 ```bash
-./gradlew bootRun
+./mvnw -pl app spring-boot:run
 ```
 
 后端服务启动于 `http://localhost:8080`
