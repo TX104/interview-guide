@@ -116,6 +116,40 @@ public class KnowledgeBaseVectorService {
         }
     }
 
+    public List<Document> similaritySearch(String query, List<Long> knowledgeBaseIds, int topK) {
+        log.info("向量相似度搜索: query={}, kbIds={}, topK={}",
+                query, knowledgeBaseIds, topK);
+
+        if (topK <= 0) {
+            return List.of();
+        }
+
+        try {
+            // 兼容 VectorStore 的字符串查询接口，便于单测与部分实现适配
+            List<Document> results = vectorStore.similaritySearch(query);
+            if (results == null) {
+                return List.of();
+            }
+
+            if (knowledgeBaseIds != null && !knowledgeBaseIds.isEmpty()) {
+                results = results.stream()
+                    .filter(doc -> isDocInKnowledgeBases(doc, knowledgeBaseIds))
+                    .collect(Collectors.toList());
+            }
+
+            results = results.stream()
+                .limit(topK)
+                .collect(Collectors.toList());
+
+            log.info("搜索完成: 找到 {} 个相关文档", results.size());
+            return results;
+
+        } catch (Exception e) {
+            log.error("向量搜索失败: {}", e.getMessage(), e);
+            throw new RuntimeException("向量搜索失败: " + e.getMessage(), e);
+        }
+    }
+
     private List<Document> similaritySearchFallback(String query, List<Long> knowledgeBaseIds, int topK, double minScore) {
         try {
             // 回退检索仍保留 topK/minScore，避免兜底路径引入过多弱相关命中
@@ -191,4 +225,3 @@ public class KnowledgeBaseVectorService {
         }
     }
 }
-

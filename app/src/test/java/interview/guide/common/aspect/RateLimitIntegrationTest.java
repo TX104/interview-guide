@@ -29,7 +29,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * docker run -d -p 6379:6379 redis:alpine
  *
  * # 取消 @Disabled 注解后运行
- * ./gradlew test --tests "RateLimitIntegrationTest"
+ * mvn -pl app -Dtest=RateLimitIntegrationTest test
  * </pre>
  */
 @DisplayName("限流功能集成测试（需要 Redis）")

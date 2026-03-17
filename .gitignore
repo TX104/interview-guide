@@ -1,11 +1,13 @@
-# Ignore Gradle project-specific cache directory
+# Ignore build tool cache directory
 .gradle
 
-# Ignore Gradle build output directory
+# Ignore build output directory
 build
 /.claude
 /.idea
 /app/bin
+/app/target
+/target
 # Environment variables
 .env
 # IDEA code analysis
